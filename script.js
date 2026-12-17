@@ -43,16 +43,25 @@
       <div class="box">
         <button class="x" aria-label="Close" data-close>×</button>
         <h3>Book Your Visit</h3>
+        <div class="book-what" id="bookWhat" hidden></div>
         <p>Call or text us to choose your service and time. Walk-ins are welcome for nail services; PMU is by appointment only.</p>
         <div class="row">
           <a class="btn btn-silver" href="tel:${SALON.phoneRaw}">Call ${esc(SALON.phone)}</a>
-          <a class="btn btn-ghost" href="sms:${SALON.phoneRaw}">Send a Text</a>
+          <a class="btn btn-ghost" id="bookSms" href="sms:${SALON.phoneRaw}">Send a Text</a>
         </div>
       </div>
     </div>`);
   const modal = $("#bookModal");
   document.addEventListener("click", (e) => {
-    if (e.target.closest("[data-book]")) { e.preventDefault(); modal.classList.add("open"); }
+    const bk = e.target.closest("[data-book]");
+    if (bk) {
+      e.preventDefault();
+      const what = bk.dataset.book;                       // tên dịch vụ nếu bấm Book trên thẻ dịch vụ
+      $("#bookWhat").textContent = what || "";
+      $("#bookWhat").hidden = !what;
+      $("#bookSms").href = `sms:${SALON.phoneRaw}` + (what ? `?&body=${encodeURIComponent(`Hi, I'd like to book: ${what}`)}` : "");
+      modal.classList.add("open");
+    }
     if (e.target === modal || e.target.closest("[data-close]")) modal.classList.remove("open");
   });
   document.addEventListener("keydown", (e) => e.key === "Escape" && document.querySelectorAll(".modal.open").forEach((m) => m.classList.remove("open")));
@@ -120,21 +129,82 @@
       : `<div class="ic">${g.icon}</div>`}<h3>${esc(g.title)}</h3><p>${esc(g.intro)}</p>
     <a class="card-link" href="services.html#${g.id}">View prices</a></div>`).join(""));
 
-  fill("menuTabs", MENU.map((g) => `<a href="#${g.id}">${esc(g.title)}</a>`).join(""));
-  fill("fullMenu", MENU.map((g) => `
-    <div class="menu-group reveal" id="${g.id}"><h3>${esc(g.title)}</h3><div class="divider">✦</div>
-    <p class="intro">${esc(g.intro)}</p>${g.items.map((i) => priceRow(i[0], i[1], i[2])).join("")}
-    ${(g.photos || []).map((ph) => `<h4 class="ph-title">${esc(ph.title)}</h4>
+  /* ---------- trang Services: nút chọn nhóm + thẻ từng dịch vụ (services.html#pmu mở thẳng nhóm PMU) ---------- */
+  const ICONS = {
+    stones: '<ellipse cx="32" cy="50" rx="20" ry="7"/><ellipse cx="32" cy="37" rx="15" ry="6"/><ellipse cx="32" cy="26" rx="10" ry="5"/><path d="M26 16c-3-3 3-5 0-9M36 16c-3-3 3-5 0-9"/>',
+    snow: '<path d="M32 8v48M11 20l42 24M53 20 11 44M26 12l6 6 6-6M26 52l6-6 6 6M12 28l8-2-2-8M52 36l-8 2 2 8M52 28l-8-2 2-8M12 36l8 2-2 8"/>',
+    citrus: '<circle cx="32" cy="32" r="23"/><circle cx="32" cy="32" r="18"/><path d="M32 14v36M14 32h36M19.5 19.5l25 25M44.5 19.5l-25 25"/>',
+    lotus: '<path d="M32 12c8 9 10 22 0 36-10-14-8-27 0-36zM32 48C20 46 13 36 14 24c7 1 12 5 14 10M32 48c12-2 19-12 18-24-7 1-12 5-14 10M32 48C21 52 11 48 6 38c4-2 8-2 11 0M32 48c11 4 21 0 26-10-4-2-8-2-11 0"/>',
+    foot: '<path d="M25 24c-5 2-6 8-4 14 2 5 1 8 1 12 0 5 4 8 8 8 5 0 8-4 7-9-1-6 3-9 4-15 1-7-7-13-16-10z"/><ellipse cx="22" cy="14" rx="4" ry="5"/><circle cx="31" cy="12" r="3"/><circle cx="38" cy="14" r="2.6"/><circle cx="44" cy="18" r="2.3"/><circle cx="48" cy="23" r="2"/>',
+    rose: '<circle cx="32" cy="24" r="15"/><path d="M32 24c0-4 6-4 6 0s-5 7-10 5-6-10 0-13 14 0 14 8M20 33c4 5 15 6 22 1M32 39v19M32 50c-7 1-11-2-13-7 7-1 12 2 13 7zM32 54c6 0 10-3 11-8-6 0-10 3-11 8z"/>',
+    volcano: '<path d="M8 54 25 28h14l17 26zM25 28c2 5 5 3 6 8s4 2 5-1 2-4 3-7M32 22V12M25 20c-1-4-4-5-5-9M39 20c1-4 4-5 5-9"/>',
+    steam: '<path d="M12 40h40c0 10-8 16-20 16S12 50 12 40zM22 32c-5-6 5-10 0-18M32 32c-5-6 5-10 0-18M42 32c-5-6 5-10 0-18"/>',
+    jar: '<rect x="16" y="10" width="32" height="10" rx="2"/><path d="M14 24h36v26c0 3-2 5-5 5H19c-3 0-5-2-5-5zM14 33h36M14 45h36"/>',
+    file: '<rect x="26" y="6" width="12" height="52" rx="6" transform="rotate(35 32 32)"/><path d="M38 14l8 6M33 21l8 6M28 28l8 6"/>',
+    drop: '<path d="M32 8c10 14 17 22 17 31a17 17 0 0 1-34 0c0-9 7-17 17-31zM24 40c0 5 3 8 8 9"/>',
+    bowl: '<path d="M8 32h48c0 14-10 23-24 23S8 46 8 32zM22 24c0-3 4-3 4-7s-3-4-3-7M38 24c0-3 4-3 4-7s-3-4-3-7"/>',
+    polish: '<path d="M26 6h12l2 22H24zM20 28h24c3 4 4 8 4 13v12c0 3-2 5-5 5H21c-3 0-5-2-5-5V41c0-5 1-9 4-13zM16 44h32"/>',
+    nail: '<path d="M20 58V30c0-13 5-22 12-24 7 2 12 11 12 24v28M20 40c5-6 19-6 24 0M26 24c1-5 3-8 5-10"/>',
+    gem: '<path d="M18 12h28l10 14-24 30L8 26zM8 26h48M18 12l6 14 8 30 8-30 6-14M24 26l8-14 8 14"/>',
+    brush: '<path d="M52 8 30 34M30 34c5 1 7 5 5 9-3 6-11 11-23 12 4-4 4-8 6-13 2-6 7-9 12-8z"/>',
+    spark: '<path d="M28 10c2 14 6 18 20 20-14 2-18 6-20 20-2-14-6-18-20-20 14-2 18-6 20-20zM48 40c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9z"/>',
+    lash: '<path d="M6 30c8 14 18 20 26 20s18-6 26-20M14 40l-6 6M22 46l-4 8M32 50v9M42 46l4 8M50 40l6 6"/>',
+    brow: '<path d="M6 28c12-14 32-18 52-6-18-5-34-3-46 8zM12 46c8-9 30-11 40 0-10 9-32 9-40 0z"/><circle cx="32" cy="45" r="5"/>',
+  };
+  const tabs = $("#menuTabs"), grid = $("#serviceList");
+  if (tabs && grid) {
+    const price = (p) => (p === "Call" ? "Call for price" : p);
+    const pic = (n, v) => (/[./]/.test(v || "")
+      ? `<button class="sv-pic" data-lightbox="${v}" aria-label="View photo: ${esc(n)}"><img src="${v}" alt="${esc(n)}" loading="lazy"></button>`
+      : `<div class="sv-pic art"><svg viewBox="0 0 64 64" aria-hidden="true">${ICONS[v] || ICONS.spark}</svg></div>`);
+    grid.innerHTML = MENU.map((g) => g.items.map(([n, p, t, v]) => `
+      <article class="sv" data-cat="${g.id}">${pic(n, v)}<span class="sv-tag">${esc(g.short || g.title)}</span>
+        <div class="sv-body"><h3>${esc(n)}</h3><div class="sv-price">${esc(price(p))}</div>${t ? `<p>${esc(t)}</p>` : ""}
+        <a href="#" class="sv-book" data-book="${esc(g.title)} – ${esc(n)}" aria-label="Book ${esc(n)}">Book</a></div></article>`).join("")).join("");
+    fill("servicePhotos", MENU.filter((g) => g.photos).map((g) => `<div data-cat="${g.id}">${g.photos.map((ph) => `<h4 class="ph-title">${esc(ph.title)}</h4>
       ${ph.feature ? `<figure class="svc-feature"><a href="${ph.feature}" data-lightbox><img src="${ph.feature}" alt="${esc(ph.caption || ph.title)}" loading="lazy"></a><figcaption>${esc(ph.caption || "")}</figcaption></figure>` : ""}
       <div class="svc-photos${ph.wide ? " wide" : ""}">${ph.list.map((src, k) =>
-      `<a href="${src}" data-lightbox><img src="${src}" alt="${esc(ph.title)} ${k + 1}" loading="lazy"></a>`).join("")}</div>`).join("")}</div>`).join(""));
+        `<a href="${src}" data-lightbox><img src="${src}" alt="${esc(ph.title)} ${k + 1}" loading="lazy"></a>`).join("")}</div>`).join("")}</div>`).join(""));
+    tabs.innerHTML = [{ id: "all", title: "All" }, ...MENU].map((g) => `<a href="#${g.id}" data-tab="${g.id}">${esc(g.short || g.title)}</a>`).join("");
+
+    const show = (id) => {
+      const g = MENU.find((x) => x.id === id);
+      const cur = g ? id : "all";
+      let n = 0;
+      document.querySelectorAll("#serviceList [data-cat], #servicePhotos [data-cat]").forEach((el) => {
+        el.hidden = cur !== "all" && el.dataset.cat !== cur;
+        if (!el.hidden && el.classList.contains("sv")) n++;
+      });
+      tabs.querySelectorAll("a").forEach((a) => {
+        const on = a.dataset.tab === cur;
+        a.classList.toggle("on", on);
+        if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      });
+      $("#serviceIntro").textContent = g ? g.intro : "Every service at Glass Nails & Spa.";
+      $("#serviceCount").textContent = `${n} service${n === 1 ? "" : "s"}`;
+    };
+    const toTop = () => $("#services").scrollIntoView();
+    tabs.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-tab]");
+      if (!a) return;
+      e.preventDefault();
+      history.replaceState(null, "", "#" + a.dataset.tab);
+      show(a.dataset.tab);
+      toTop();
+    });
+    const jump = () => location.hash.length > 1 && $("#services").scrollIntoView({ behavior: "instant" });
+    window.addEventListener("hashchange", () => { show(location.hash.slice(1)); jump(); });
+    show(location.hash.slice(1));
+    jump();
+    window.addEventListener("load", () => setTimeout(jump, 50));   // cuộn lại sau khi trang tải xong
+  }
 
   /* Xem ảnh lớn khi bấm vào ảnh dịch vụ */
   document.body.insertAdjacentHTML("beforeend", `<div class="modal lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo"><button class="x" aria-label="Close" data-close>×</button><img alt=""></div>`);
   const lb = $("#lightbox");
   document.addEventListener("click", (e) => {
     const a = e.target.closest("[data-lightbox]");
-    if (a) { e.preventDefault(); lb.querySelector("img").src = a.getAttribute("href"); lb.querySelector("img").alt = a.querySelector("img").alt; lb.classList.add("open"); }
+    if (a) { e.preventDefault(); lb.querySelector("img").src = a.dataset.lightbox || a.getAttribute("href"); lb.querySelector("img").alt = a.querySelector("img").alt; lb.classList.add("open"); }
     else if (e.target === lb || e.target.closest("#lightbox [data-close]")) lb.classList.remove("open");
   });
 
