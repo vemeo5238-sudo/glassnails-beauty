@@ -175,23 +175,17 @@ const MENU = [
    SỬA: xác nhận với tiệm các ưu đãi này. Đặt enabled: false để tắt popup. */
 const PROMO_POPUP = {
   enabled: true,
-  image: "images/promo-10off.webp",   // ảnh popup; để "" thì dùng popup vẽ bằng chữ bên dưới
+  image: "images/promo-new-customer.webp",   // ảnh popup; để "" thì dùng popup vẽ bằng chữ bên dưới
   percent: "10",
-  days: [
-    ["Monday", "Medical Staff"],
-    ["Tuesday", "Students & Military"],
-    ["Wednesday", "Teachers & Seniors"],
-  ],
+  days: [["New Customers", "First visit"]],
   birthday: true,
-  note: "On main services · ID or badge required",
+  note: "On main services · ID required for birthday",
 };
 
 /* Khuyến mãi (danh sách trên trang About) — SỬA */
 const PROMOS = [
+  "10% OFF main services for NEW CUSTOMERS",
   "10% OFF main services on your BIRTHDAY (ID required)",
-  "10% OFF for MEDICAL STAFF every Monday (badge required)",
-  "10% OFF for STUDENTS & MILITARY every Tuesday (ID required)",
-  "10% OFF for TEACHERS & SENIORS 65+ every Wednesday",
 ];
 
 /* Đánh giá của khách — CHỈ điền đánh giá thật (Google/Yelp). Để trống thì phần này tự ẩn.

@@ -81,7 +81,7 @@
       <div class="modal promo-pop img" id="promoModal" role="dialog" aria-modal="true" aria-label="Special offers">
         <div class="pimg">
           <button class="x" aria-label="Close" data-close>×</button>
-          <img src="${P.image}" alt="10% off on main service: Monday medical staff, Tuesday students and military, Wednesday teachers and seniors, and 10% off on your birthday. Call (479) 444-7005." width="1072" height="1467">
+          <img src="${P.image}" alt="10% off on main service for new customers, and 10% off on your birthday. Call (479) 444-7005." width="1072" height="1467">
           ${spot("hot-book", 31, 88.6, 38, 7.6, 'href="#" data-book aria-label="Book now"')}
           ${spot("tel", 35, 80.3, 30, 3.8, `href="tel:${SALON.phoneRaw}" aria-label="Call ${esc(SALON.phone)}"`)}
           ${SALON.social.facebook ? spot("soc", 44, 75.8, 6, 3.6, `href="${SALON.social.facebook}" target="_blank" rel="noopener" aria-label="Facebook"`) : ""}
