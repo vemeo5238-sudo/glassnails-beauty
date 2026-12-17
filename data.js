@@ -88,7 +88,6 @@ const MENU = [
       ["Basic Manicure", "$25", "", "images/services/manicure.webp"],
       ["Spa Manicure", "$35", "", "images/menu/spa-manicure.webp"],
       ["Gel Manicure", "$30", "", "images/menu/gel-manicure.webp"],
-      ["Gel Polish Change (Hands)", "$25", "", "images/menu/gel-polish.webp"],
       ["Manicure + Nail Repair", "$5+", "", "images/menu/buffing.webp"],
       ["Shape Nails (Nail Design)", "$5+", "", "images/menu/filing.webp"],
       ["Deluxe Spa Manicure", "$45", "", "images/menu/arm-massage.webp"],
@@ -102,7 +101,6 @@ const MENU = [
     intro: "Acrylic, Gel X and builder gel sets, finished with chrome, cat eye or gems.",
     items: [
       ["Polish Change (Hands)", "$15", "", "images/menu/polish.webp"],
-      ["Gel Polish Change (Hands)", "$25", "", "images/menu/gel-polish.webp"],
       ["Acrylic", "$55", "", "images/services/enhancements.webp"],
       ["Gel X", "$55", "", "images/menu/gel-x.webp"],
       ["Gel Builder (New Set)", "$60", "", "images/menu/builder.webp"],
@@ -118,7 +116,6 @@ const MENU = [
     items: [
       ["Nail Art (Simple)", "$5+", "", "images/services/addons.webp"],
       ["Nail Art (Detailed)", "$10+", "", "images/menu/nail-art.webp"],
-      ["Rhinestones / Gems", "$5+", "", "images/menu/gems.webp"],
       ["Chrome / Cat Eye", "$15", "", "images/menu/metallic.webp"],
       ["Nail Repair (Each Nail)", "$5+", "", "images/menu/mani-tools.webp"],
       ["Cut Down", "$5", "", "images/menu/files.webp"],
