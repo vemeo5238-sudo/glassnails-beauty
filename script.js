@@ -115,8 +115,10 @@
   fill("popular", POPULAR.map((x) => priceRow(x.name, x.price, x.desc)).join(""));
 
   fill("serviceCards", MENU.map((g) => `
-    <div class="card reveal"><div class="ic">${g.icon}</div><h3>${esc(g.title)}</h3><p>${esc(g.intro)}</p>
-    <a href="services.html#${g.id}">View prices</a></div>`).join(""));
+    <div class="card reveal">${g.image
+      ? `<a class="card-img" href="services.html#${g.id}" tabindex="-1" aria-hidden="true"><img src="${g.image}" alt="" width="880" height="550" loading="lazy"></a>`
+      : `<div class="ic">${g.icon}</div>`}<h3>${esc(g.title)}</h3><p>${esc(g.intro)}</p>
+    <a class="card-link" href="services.html#${g.id}">View prices</a></div>`).join(""));
 
   fill("menuTabs", MENU.map((g) => `<a href="#${g.id}">${esc(g.title)}</a>`).join(""));
   fill("fullMenu", MENU.map((g) => `

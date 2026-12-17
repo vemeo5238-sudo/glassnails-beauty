@@ -46,9 +46,11 @@ const POPULAR = [
 
 /* Bảng giá đầy đủ — theo menu Pedicure & Manicure thật của tiệm.
    Giá là TIỀN MẶT; trả thẻ cộng 3%. Mục [tên, giá, mô tả] */
+/* image: ảnh trên thẻ dịch vụ ở trang chủ (ảnh minh họa Unsplash, trừ PMU) — thay bằng ảnh thật của tiệm khi có, tỉ lệ 16:10 */
 const MENU = [
   {
     id: "pedicure", title: "Pedicure", icon: "✦",
+    image: "images/services/pedicure.webp",
     intro: "Luxury care · healthy feet · beautiful you. Every spa pedicure starts with our basic pedicure.",
     items: [
       ["Basic", "$35", "Nail shaping, cuticle removal, light callus removal, light foot massage, 2 hot towels, regular polish"],
@@ -64,6 +66,7 @@ const MENU = [
   },
   {
     id: "pedi-addons", title: "Make Your Own Pedicure", icon: "✦",
+    image: "images/services/pedi-addons.webp",
     intro: "Add any extra to your pedicure.",
     items: [
       ["Hot Stone", "$5"],
@@ -78,6 +81,7 @@ const MENU = [
   },
   {
     id: "manicure", title: "Manicure", icon: "✦",
+    image: "images/services/manicure.webp",
     intro: "Nail care for beautiful you — from a quick polish to our Signature Glass Manicure.",
     items: [
       ["Basic Manicure", "$25"],
@@ -93,6 +97,7 @@ const MENU = [
   },
   {
     id: "enhancements", title: "Enhancements", icon: "✦",
+    image: "images/services/enhancements.webp",
     intro: "Acrylic, Gel X and builder gel sets, finished with chrome, cat eye or gems.",
     items: [
       ["Polish Change (Hands)", "$15"],
@@ -107,6 +112,7 @@ const MENU = [
   },
   {
     id: "addons", title: "Add-on & Extra Services", icon: "✦",
+    image: "images/services/addons.webp",
     intro: "Little extras to finish your look.",
     items: [
       ["Nail Art (Simple)", "$5+"],
@@ -122,6 +128,7 @@ const MENU = [
   },
   {
     id: "kids", title: "Kids Services", icon: "✦",
+    image: "images/services/kids.webp",
     intro: "Gentle mani & pedi for little ones 10 and under.",
     items: [
       ["Kid Manicure (10 & under)", "$20"],
@@ -131,6 +138,7 @@ const MENU = [
   /* SỬA: tiệm chưa gửi giá Lash / Wax / PMU — điền giá thật thay cho "Call" */
   {
     id: "lash-wax", title: "Lash & Waxing", icon: "✦",
+    image: "images/services/lash-wax.webp",
     intro: "Lash extensions, lash lift and waxing. Call us for current pricing.",
     items: [
       ["Lash Extensions", "Call"],
@@ -140,6 +148,7 @@ const MENU = [
   },
   {
     id: "pmu", title: "Permanent Makeup (PMU)", icon: "✦",
+    image: "images/services/pmu.webp",
     intro: "Soft, natural-looking brows, lips and eyeliner. By appointment.",
     items: [
       ["Brows", "Call"],
