@@ -149,7 +149,7 @@ const MENU = [
     image: "images/services/pmu.webp",
     intro: "Soft, natural-looking brows, lips and eyeliner. By appointment.",
     items: [
-      ["Brows", "Call", "", "images/menu/brows.webp"],
+      ["Brows", "Call", "", "images/menu/brows-strokes.webp"],
       ["Lips", "Call", "Lip blush & lip neutralization", "images/lips/lip-blush-5.webp"],
       ["Eyeliner", "Call", "Classic & winged permanent eyeliner", "images/eyeliner/eyeliner-4.webp"],
     ],
