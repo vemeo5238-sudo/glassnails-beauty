@@ -355,3 +355,13 @@ a,button{-webkit-tap-highlight-color:transparent}
   .topbar{font-size:13.5px;letter-spacing:0}
   .topbar .wrap{gap:0 12px}
 }
+
+/* mục dịch vụ: nền kem */
+.cream{background:#f6ecdb}
+.cream .card,.cream .sv{background:#fffaf1;border-color:#e6d6ba}
+.cream .menu-tabs{border-bottom-color:#e2d0b0}
+.cream .menu-tabs a{background:#fffaf1;border-color:#d8c4a0}
+.cream .sv-pic{background:#eee0c8}
+.card-img{aspect-ratio:4/3}
+@media (min-width:700px){.cards{grid-template-columns:repeat(3,1fr);gap:22px}}
+@media (min-width:700px) and (max-width:960px){.cards{gap:16px}.card{padding:28px 18px}.card-img{margin:-28px -18px 20px}}

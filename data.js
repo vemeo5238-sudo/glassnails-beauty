@@ -6,7 +6,7 @@
 
 const SALON = {
   name: "Glass Nails & Spa",
-  tagline: "Nails · Lash · Wax · PMU",
+  tagline: "Nails · Lash · Wax · Facial · PMU",
   owner: "Stephen Chi Ly",
   founded: 2017,
   address: "1680 N College Ave, Ste 5, Fayetteville, AR 72703",
@@ -29,7 +29,7 @@ const SALON = {
 /* Con số nổi bật — chỉ dùng thông tin thật */
 const STATS = [
   { num: "2017", label: "Established" },
-  { num: "4", label: "Specialties: Nails · Lash · Wax · PMU" },
+  { num: "5", label: "Specialties: Nails · Lash · Wax · Facial · PMU" },
   { num: "AR", label: "Proudly in Fayetteville" },
 ];
 
@@ -144,9 +144,18 @@ const MENU = [
       ["Waxing", "Call", "", "images/menu/waxing.webp"],
     ],
   },
+  /* SỬA: tiệm chưa gửi giá và danh sách Facial — điền thêm vào đây */
+  {
+    id: "facial", title: "Facial", icon: "✦",
+    image: "images/services/facial.webp",
+    intro: "Relaxing facial care for fresh, glowing skin. Call us for current pricing.",
+    items: [
+      ["Facial", "Call", "", "images/services/facial.webp"],
+    ],
+  },
   {
     id: "pmu", title: "Permanent Makeup (PMU)", short: "PMU", icon: "✦",
-    image: "images/services/pmu.webp",
+    image: "images/services/pmu-face.webp",
     intro: "Soft, natural-looking brows, lips and eyeliner. By appointment.",
     items: [
       ["Brows", "Call", "", "images/menu/brows-strokes.webp"],
