@@ -132,7 +132,9 @@
   const priceRow = (n, p, t) => `<div class="price"><div><div class="n">${esc(n)}</div>${t ? `<div class="t">${esc(t)}</div>` : ""}</div><span class="dots"></span><div class="p">${esc(p)}</div></div>`;
   fill("popular", POPULAR.map((x) => priceRow(x.name, x.price, x.desc)).join(""));
 
-  fill("serviceCards", MENU.map((g) => `
+  /* trang chủ: PMU đứng đầu, các nhóm khác giữ thứ tự */
+  const isPmu = (g) => g.id === "pmu";
+  fill("serviceCards", [...MENU.filter(isPmu), ...MENU.filter((g) => !isPmu(g))].map((g) => `
     <div class="card reveal">${g.image
       ? `<a class="card-img" href="/services/${g.id}/" tabindex="-1" aria-hidden="true"><img src="${g.image}" alt="" width="960" height="720" loading="lazy"></a>`
       : `<div class="ic">${g.icon}</div>`}<h3>${esc(g.title)}</h3><p>${esc(g.intro)}</p>
