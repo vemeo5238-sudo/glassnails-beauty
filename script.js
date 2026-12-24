@@ -6,23 +6,32 @@
 
   /* ---------- top bar + header ---------- */
   const links = [
-    ["index.html", "Home", "home"],
-    ["index.html#about", "About Us", "about"],
-    ["services.html", "Services", "services"],
-    ["index.html#gallery", "Gallery", "gallery"],
-    ["index.html#contact", "Contact", "contact"],
+    ["/", "Home", "home"],
+    ["/about/", "About Us", "about"],
+    ["/services/", "Services", "services"],
+    ["/gallery/", "Gallery", "gallery"],
+    ["/contact/", "Contact", "contact"],
   ];
+  /* Địa chỉ gọn: /about/, /gallery/, /contact/ là các mục trên trang chủ; /services/pmu/ là nhóm dịch vụ.
+     Link kiểu cũ (index.html#about) được đổi sang địa chỉ mới. */
+  const SECTIONS = ["about", "gallery", "contact"];
+  const pathPart = (n) => location.pathname.split("/").filter(Boolean)[n] || "";
+  if (page === "home") {
+    const old = location.hash.slice(1);
+    if (SECTIONS.includes(old)) history.replaceState(null, "", `/${old}/`);
+    else if (/index\.html$/.test(location.pathname)) history.replaceState(null, "", "/");
+  }
   document.body.insertAdjacentHTML("afterbegin", `
     <div class="topbar"><div class="wrap">
       <span>${esc(SALON.address)}</span>
       <a href="tel:${SALON.phoneRaw}">Call us: ${esc(SALON.phone)}</a>
     </div></div>
     <header class="nav"><div class="wrap">
-      <a class="brand" href="index.html" aria-label="${esc(SALON.name)} home">
+      <a class="brand" href="/" aria-label="${esc(SALON.name)} home">
         <img class="logo-full" src="images/logo.webp" alt="${esc(SALON.name)}" width="898" height="900">
       </a>
       <ul class="menu" id="menu">
-        ${links.map(([h, t, k]) => `<li><a href="${h}" class="${k === page ? "on" : ""}">${t}</a></li>`).join("")}
+        ${links.map(([h, t, k]) => `<li><a href="${h}" data-nav="${k}">${t}</a></li>`).join("")}
         <li><a href="#" class="btn btn-silver" data-book style="color:var(--ink)">Book Now</a></li>
       </ul>
       <button class="burger" aria-label="Menu" id="burger">☰</button>
@@ -34,7 +43,7 @@
   const socials = Object.entries(SALON.social).filter(([, u]) => u);
   document.body.insertAdjacentHTML("beforeend", `
     <footer><div class="wrap">
-      <a class="brand" href="index.html"><img class="logo-full foot" src="images/logo.webp" alt="${esc(SALON.name)}" width="898" height="900" loading="lazy"></a>
+      <a class="brand" href="/"><img class="logo-full foot" src="images/logo.webp" alt="${esc(SALON.name)}" width="898" height="900" loading="lazy"></a>
       <p>${esc(SALON.address)} · <a href="tel:${SALON.phoneRaw}">${esc(SALON.phone)}</a></p>
       ${socials.length ? `<div class="soc">${socials.map(([k, u]) => `<a href="${u}" target="_blank" rel="noopener">${k}</a>`).join("")}</div>` : "<br>"}
       <p>© ${new Date().getFullYear()} ${esc(SALON.name)}. All rights reserved.</p>
@@ -125,11 +134,11 @@
 
   fill("serviceCards", MENU.map((g) => `
     <div class="card reveal">${g.image
-      ? `<a class="card-img" href="services.html#${g.id}" tabindex="-1" aria-hidden="true"><img src="${g.image}" alt="" width="960" height="720" loading="lazy"></a>`
+      ? `<a class="card-img" href="/services/${g.id}/" tabindex="-1" aria-hidden="true"><img src="${g.image}" alt="" width="960" height="720" loading="lazy"></a>`
       : `<div class="ic">${g.icon}</div>`}<h3>${esc(g.title)}</h3><p>${esc(g.intro)}</p>
-    <a class="card-link" href="services.html#${g.id}">View prices</a></div>`).join(""));
+    <a class="card-link" href="/services/${g.id}/">View prices</a></div>`).join(""));
 
-  /* ---------- trang Services: nút chọn nhóm + thẻ từng dịch vụ (services.html#pmu mở thẳng nhóm PMU) ---------- */
+  /* ---------- trang Services: nút chọn nhóm + thẻ từng dịch vụ (/services/pmu/ mở thẳng nhóm PMU) ---------- */
   const ICONS = {
     stones: '<ellipse cx="32" cy="50" rx="20" ry="7"/><ellipse cx="32" cy="37" rx="15" ry="6"/><ellipse cx="32" cy="26" rx="10" ry="5"/><path d="M26 16c-3-3 3-5 0-9M36 16c-3-3 3-5 0-9"/>',
     snow: '<path d="M32 8v48M11 20l42 24M53 20 11 44M26 12l6 6 6-6M26 52l6-6 6 6M12 28l8-2-2-8M52 36l-8 2 2 8M52 28l-8-2 2-8M12 36l8 2-2 8"/>',
@@ -165,7 +174,7 @@
       ${ph.feature ? `<figure class="svc-feature"><a href="${ph.feature}" data-lightbox><img src="${ph.feature}" alt="${esc(ph.caption || ph.title)}" loading="lazy"></a><figcaption>${esc(ph.caption || "")}</figcaption></figure>` : ""}
       <div class="svc-photos${ph.wide ? " wide" : ""}">${ph.list.map((src, k) =>
         `<a href="${src}" data-lightbox><img src="${src}" alt="${esc(ph.title)} ${k + 1}" loading="lazy"></a>`).join("")}</div>`).join("")}</div>`).join(""));
-    tabs.innerHTML = [{ id: "all", title: "All" }, ...MENU].map((g) => `<a href="#${g.id}" data-tab="${g.id}">${esc(g.short || g.title)}</a>`).join("");
+    tabs.innerHTML = [{ id: "all", title: "All" }, ...MENU].map((g) => `<a href="/services/${g.id === "all" ? "" : g.id + "/"}" data-tab="${g.id}">${esc(g.short || g.title)}</a>`).join("");
 
     const show = (id) => {
       const g = MENU.find((x) => x.id === id);
@@ -188,13 +197,15 @@
       const a = e.target.closest("[data-tab]");
       if (!a) return;
       e.preventDefault();
-      history.replaceState(null, "", "#" + a.dataset.tab);
+      history.pushState(null, "", a.getAttribute("href"));
       show(a.dataset.tab);
       toTop();
     });
-    const jump = () => location.hash.length > 1 && $("#services").scrollIntoView({ behavior: "instant" });
-    window.addEventListener("hashchange", () => { show(location.hash.slice(1)); jump(); });
-    show(location.hash.slice(1));
+    const old = location.hash.slice(1);                    // link cũ /services/#pmu
+    if (old) history.replaceState(null, "", MENU.some((x) => x.id === old) ? `/services/${old}/` : "/services/");
+    const jump = () => pathPart(1) && $("#services").scrollIntoView({ behavior: "instant" });
+    window.addEventListener("popstate", () => { show(pathPart(1)); jump(); });
+    show(pathPart(1));
     jump();
     window.addEventListener("load", () => setTimeout(jump, 50));   // cuộn lại sau khi trang tải xong
   }
@@ -226,6 +237,31 @@
   /* Thư viện ảnh — danh sách GALLERY trong data.js */
   fill("galleryGrid", GALLERY.map(([src, alt, pos]) =>
     `<a href="${src}" data-lightbox class="reveal"><img src="${src}" alt="${esc(alt)}" loading="lazy"${pos ? ` style="object-position:${pos}"` : ""}></a>`).join(""));
+
+  /* ---------- bấm menu trên trang chủ: cuộn tới mục và đổi địa chỉ, không tải lại trang ---------- */
+  const mark = () => {
+    const cur = page === "home" ? pathPart(0) || "home" : page;
+    document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === cur));
+  };
+  mark();
+  if (page === "home") {
+    const go = (behavior) => {
+      const el = SECTIONS.includes(pathPart(0)) && document.getElementById(pathPart(0));
+      if (el) el.scrollIntoView({ behavior }); else window.scrollTo({ top: 0, behavior });
+      mark();
+    };
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a[href]");
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey || a.target) return;
+      const h = a.getAttribute("href");
+      if (h !== "/" && !SECTIONS.includes(h.replace(/\//g, ""))) return;
+      e.preventDefault();
+      if (h !== location.pathname) history.pushState(null, "", h);
+      go("smooth");
+    });
+    window.addEventListener("popstate", () => go("instant"));
+    if (pathPart(0)) { go("instant"); window.addEventListener("load", () => setTimeout(() => go("instant"), 50)); }
+  }
 
   /* ---------- hiệu ứng hiện dần khi cuộn ---------- */
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: 0.12 });
